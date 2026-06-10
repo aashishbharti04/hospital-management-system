@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}{{ meta.singular }}s · {{ PROJECT_NAME }}{% endblock %}
+
+{% block content %}
+<section class="container">
+  <header class="page-head">
+    <div>
+      <h1 class="page-head__title">{{ meta.singular }}s</h1>
+      <p class="page-head__subtitle">Register and manage {{ meta.singular|lower }} records.</p>
+    </div>
+  </header>
+
+  <div class="entity-layout">
+    <!-- Registration form -->
+    <aside class="card form-card">
+      <h2 class="card__title">Register {{ meta.singular }}</h2>
+      <form method="post" action="{{ url_for('entities.add_record', kind=kind) }}" class="form" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+        <div class="field">
+          <label class="field__label" for="name">Full Name</label>
+          <input id="name" name="name" type="text" class="field__input" maxlength="100" required />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="age">Age</label>
+          <input id="age" name="age" type="number" class="field__input" min="1" max="149" required />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="{{ meta.extra_field }}">{{ meta.extra_label }}</label>
+          <input id="{{ meta.extra_field }}" name="{{ meta.extra_field }}" type="text" class="field__input" maxlength="200" required />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" class="field__input" inputmode="numeric" pattern="\+?\d{7,15}" required />
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block" data-loading>
+          <span class="btn__label">Register {{ meta.singular }}</span>
+          <span class="btn__spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+    </aside>
+
+    <!-- Records list -->
+    <div class="records">
+      <div class="records__head">
+        <h2 class="card__title">All {{ meta.singular }}s <span class="badge">{{ records|length }}</span></h2>
+        <form method="get" action="{{ url_for('entities.list_records', kind=kind) }}" class="search" role="search">
+          <input type="search" name="q" value="{{ search }}" placeholder="Search by name…" class="search__input" aria-label="Search {{ meta.singular|lower }}s by name" />
+          <button class="btn btn--ghost btn--sm" type="submit">Search</button>
+          {% if search %}<a class="btn btn--ghost btn--sm" href="{{ url_for('entities.list_records', kind=kind) }}">Clear</a>{% endif %}
+        </form>
+      </div>
+
+      <!-- Skeleton (shown briefly on navigation) -->
+      <div class="skeleton-table" data-skeleton hidden>
+        {% for _ in range(4) %}
+        <div class="skeleton-row">
+          <span class="skeleton skeleton--text"></span>
+          <span class="skeleton skeleton--text"></span>
+          <span class="skeleton skeleton--text"></span>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if records %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Age</th>
+              <th scope="col">{{ meta.extra_label }}</th>
+              <th scope="col">Phone</th>
+              <th scope="col" class="table__actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in records %}
+            <tr class="animate-rise" style="--i: {{ loop.index0 }}">
+              <td data-label="Name"><span class="avatar" aria-hidden="true">{{ r.name[0]|upper }}</span>{{ r.name }}</td>
+              <td data-label="Age">{{ r.age }}</td>
+              <td data-label="{{ meta.extra_label }}">{{ r[meta.extra_field] }}</td>
+              <td data-label="Phone">{{ r.phone }}</td>
+              <td class="table__actions">
+                <form method="post" action="{{ url_for('entities.delete_record', kind=kind, record_id=r.id) }}" onsubmit="return confirm('Delete this {{ meta.singular|lower }} record?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" class="btn btn--danger btn--sm" aria-label="Delete {{ r.name }}">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <div class="empty-state__art" aria-hidden="true">🗂️</div>
+        {% if search %}
+          <h3 class="empty-state__title">No matches for “{{ search }}”</h3>
+          <p class="empty-state__text">Try a different name or clear the search.</p>
+          <a class="btn btn--primary" href="{{ url_for('entities.list_records', kind=kind) }}">Clear search</a>
+        {% else %}
+          <h3 class="empty-state__title">No {{ meta.singular|lower }}s yet</h3>
+          <p class="empty-state__text">Use the form to register your first {{ meta.singular|lower }}.</p>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

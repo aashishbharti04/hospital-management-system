@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="brand2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <filter id="sc" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000" flood-opacity="0.45"/></filter>
+  </defs>
+
+  <!-- browser chrome (dark) -->
+  <rect width="1000" height="640" rx="14" fill="#0a0f1c"/>
+  <rect x="0" y="0" width="1000" height="44" rx="14" fill="#111a2e"/>
+  <circle cx="26" cy="22" r="6" fill="#ef4444"/><circle cx="46" cy="22" r="6" fill="#f59e0b"/><circle cx="66" cy="22" r="6" fill="#22c55e"/>
+  <rect x="96" y="12" width="520" height="20" rx="10" fill="#0b1120"/>
+  <text x="112" y="26" font-size="11" fill="#6b7a99">localhost:5000  ·  Dashboard</text>
+
+  <!-- page (dark) -->
+  <rect x="0" y="44" width="1000" height="596" fill="#0b1120"/>
+
+  <!-- navbar -->
+  <rect x="0" y="44" width="1000" height="56" fill="#0f172a"/>
+  <line x1="0" y1="100" x2="1000" y2="100" stroke="#243049"/>
+  <rect x="40" y="60" width="26" height="26" rx="8" fill="url(#brand2)"/>
+  <text x="76" y="79" font-size="15" font-weight="800" fill="#e8eefb">HMS</text>
+  <text x="620" y="78" font-size="12.5" font-weight="600" fill="#38bdf8">Dashboard</text>
+  <text x="710" y="78" font-size="12.5" font-weight="600" fill="#aab8d4">Patients</text>
+  <text x="788" y="78" font-size="12.5" font-weight="600" fill="#aab8d4">Doctors</text>
+  <text x="862" y="78" font-size="12.5" font-weight="600" fill="#aab8d4">Workers</text>
+  <circle cx="930" cy="72" r="15" fill="#131c31" stroke="#243049"/>
+  <text x="930" y="77" text-anchor="middle" font-size="13">🌙</text>
+
+  <!-- heading -->
+  <text x="40" y="150" font-size="26" font-weight="800" fill="#e8eefb">Dashboard</text>
+  <text x="40" y="174" font-size="13" fill="#aab8d4">Welcome back, admin. Here is today's overview.</text>
+
+  <!-- stat cards -->
+  <g filter="url(#sc)">
+    <rect x="40" y="196" width="290" height="130" rx="18" fill="#131c31" stroke="#243049"/>
+    <rect x="355" y="196" width="290" height="130" rx="18" fill="#131c31" stroke="#243049"/>
+    <rect x="670" y="196" width="290" height="130" rx="18" fill="#131c31" stroke="#243049"/>
+  </g>
+  <rect x="64" y="220" width="46" height="46" rx="13" fill="#0c2a3e"/>
+  <circle cx="87" cy="238" r="7" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="M75 262a12 12 0 0 1 24 0" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <text x="64" y="300" font-size="34" font-weight="800" fill="#e8eefb">8</text>
+  <text x="120" y="300" font-size="13" font-weight="600" fill="#aab8d4">Patients</text>
+
+  <rect x="379" y="220" width="46" height="46" rx="13" fill="#241a3d"/>
+  <circle cx="402" cy="236" r="7" fill="none" stroke="#a78bfa" stroke-width="2"/><path d="M392 262v-4a10 10 0 0 1 20 0v4" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <text x="379" y="300" font-size="34" font-weight="800" fill="#e8eefb">6</text>
+  <text x="435" y="300" font-size="13" font-weight="600" fill="#aab8d4">Doctors</text>
+
+  <rect x="694" y="220" width="46" height="46" rx="13" fill="#3a230f"/>
+  <path d="M704 262v-4a8 8 0 0 1 16 0v4M712 238a6 6 0 1 0 0-1" fill="none" stroke="#fb923c" stroke-width="2"/>
+  <text x="694" y="300" font-size="34" font-weight="800" fill="#e8eefb">4</text>
+  <text x="750" y="300" font-size="13" font-weight="600" fill="#aab8d4">Workers</text>
+
+  <!-- quick actions -->
+  <text x="40" y="372" font-size="16" font-weight="700" fill="#e8eefb">Quick actions</text>
+  <rect x="40" y="388" width="290" height="56" rx="14" fill="#0f172a" stroke="#243049" stroke-dasharray="5 5"/>
+  <text x="60" y="421" font-size="13" font-weight="600" fill="#aab8d4">＋ Register a Patient</text>
+  <rect x="355" y="388" width="290" height="56" rx="14" fill="#0f172a" stroke="#243049" stroke-dasharray="5 5"/>
+  <text x="375" y="421" font-size="13" font-weight="600" fill="#aab8d4">＋ Register a Doctor</text>
+  <rect x="670" y="388" width="290" height="56" rx="14" fill="#0f172a" stroke="#243049" stroke-dasharray="5 5"/>
+  <text x="690" y="421" font-size="13" font-weight="600" fill="#aab8d4">＋ Register a Worker</text>
+
+  <text x="40" y="500" font-size="12" fill="#6b7a99">Dark mode · live-animated stat counters · fully keyboard accessible</text>
+</svg>

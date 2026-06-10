@@ -1,0 +1,12 @@
+# Core web framework
+Flask>=3.0,<4.0
+Flask-WTF>=1.2,<2.0
+python-dotenv>=1.0
+
+# Production WSGI server
+gunicorn>=21.2; platform_system != "Windows"
+waitress>=3.0; platform_system == "Windows"
+
+# Optional: MySQL backend (SQLite is the zero-config default).
+# Uncomment to use a mysql:// DATABASE_URL.
+# mysql-connector-python>=8.3

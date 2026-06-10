@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="brand3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+  </defs>
+
+  <!-- chrome (light) -->
+  <rect width="1000" height="640" rx="14" fill="#e9eef5"/>
+  <rect x="0" y="0" width="1000" height="44" rx="14" fill="#dde5ef"/>
+  <circle cx="26" cy="22" r="6" fill="#ef4444"/><circle cx="46" cy="22" r="6" fill="#f59e0b"/><circle cx="66" cy="22" r="6" fill="#22c55e"/>
+  <rect x="96" y="12" width="520" height="20" rx="10" fill="#fff"/>
+  <text x="112" y="26" font-size="11" fill="#64748b">localhost:5000/patients</text>
+
+  <rect x="0" y="44" width="1000" height="596" fill="#f6f8fb"/>
+
+  <!-- navbar -->
+  <rect x="0" y="44" width="1000" height="56" fill="#fff"/>
+  <line x1="0" y1="100" x2="1000" y2="100" stroke="#e2e8f0"/>
+  <rect x="40" y="60" width="26" height="26" rx="8" fill="url(#brand3)"/>
+  <text x="76" y="79" font-size="15" font-weight="800" fill="#0f172a">HMS</text>
+  <rect x="600" y="62" width="78" height="28" rx="14" fill="#e0f2fe"/>
+  <text x="639" y="80" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0369a1">Patients</text>
+  <text x="700" y="79" font-size="12.5" font-weight="600" fill="#475569">Doctors</text>
+  <text x="774" y="79" font-size="12.5" font-weight="600" fill="#475569">Workers</text>
+  <circle cx="930" cy="72" r="15" fill="#fff" stroke="#e2e8f0"/><text x="930" y="77" text-anchor="middle" font-size="13">☀️</text>
+
+  <text x="40" y="148" font-size="24" font-weight="800" fill="#0f172a">Patients</text>
+  <text x="40" y="170" font-size="12.5" fill="#475569">Register and manage patient records.</text>
+
+  <!-- form card -->
+  <rect x="40" y="190" width="300" height="380" rx="14" fill="#fff" stroke="#e2e8f0"/>
+  <text x="64" y="222" font-size="15" font-weight="700" fill="#0f172a">Register Patient</text>
+  <g font-size="11" font-weight="600" fill="#475569">
+    <text x="64" y="252">Full Name</text><text x="64" y="320">Age</text><text x="64" y="388">Problem / Diagnosis</text><text x="64" y="456">Phone</text>
+  </g>
+  <rect x="64" y="260" width="252" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="64" y="328" width="252" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="64" y="396" width="252" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="64" y="464" width="252" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="64" y="516" width="252" height="40" rx="8" fill="url(#brand3)"/>
+  <text x="190" y="541" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Register Patient</text>
+
+  <!-- records -->
+  <text x="368" y="208" font-size="15" font-weight="700" fill="#0f172a">All Patients</text>
+  <rect x="468" y="195" width="34" height="20" rx="10" fill="#e0f2fe"/><text x="485" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">4</text>
+  <rect x="700" y="192" width="180" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="716" y="212" font-size="12" fill="#94a3b8">Search by name…</text>
+  <rect x="890" y="192" width="70" height="32" rx="8" fill="#fff" stroke="#e2e8f0"/><text x="925" y="212" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">Search</text>
+
+  <!-- table -->
+  <rect x="368" y="236" width="592" height="334" rx="14" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="368" y="236" width="592" height="40" rx="14" fill="#f8fafc"/>
+  <g font-size="10.5" font-weight="700" fill="#94a3b8" letter-spacing="0.5">
+    <text x="392" y="261">NAME</text><text x="600" y="261">AGE</text><text x="670" y="261">PROBLEM</text><text x="900" y="261">⋯</text>
+  </g>
+  <!-- rows -->
+  <g font-size="12.5" fill="#0f172a">
+    <!-- row template -->
+    <g>
+      <circle cx="404" cy="305" r="13" fill="url(#av)"/><text x="404" y="309" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">A</text>
+      <text x="426" y="309">Aarav Sharma</text><text x="600" y="309" fill="#475569">34</text><text x="670" y="309" fill="#475569">Fractured wrist</text>
+      <rect x="888" y="293" width="52" height="24" rx="6" fill="#fff" stroke="#fca5a5"/><text x="914" y="309" text-anchor="middle" font-size="10.5" font-weight="600" fill="#dc2626">Delete</text>
+    </g>
+    <line x1="368" y1="332" x2="960" y2="332" stroke="#eef2f7"/>
+    <g>
+      <circle cx="404" cy="357" r="13" fill="url(#av)"/><text x="404" y="361" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">P</text>
+      <text x="426" y="361">Priya Nair</text><text x="600" y="361" fill="#475569">28</text><text x="670" y="361" fill="#475569">Migraine</text>
+      <rect x="888" y="345" width="52" height="24" rx="6" fill="#fff" stroke="#fca5a5"/><text x="914" y="361" text-anchor="middle" font-size="10.5" font-weight="600" fill="#dc2626">Delete</text>
+    </g>
+    <line x1="368" y1="384" x2="960" y2="384" stroke="#eef2f7"/>
+    <g>
+      <circle cx="404" cy="409" r="13" fill="url(#av)"/><text x="404" y="413" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">R</text>
+      <text x="426" y="413">Rahul Verma</text><text x="600" y="413" fill="#475569">52</text><text x="670" y="413" fill="#475569">Hypertension</text>
+      <rect x="888" y="397" width="52" height="24" rx="6" fill="#fff" stroke="#fca5a5"/><text x="914" y="413" text-anchor="middle" font-size="10.5" font-weight="600" fill="#dc2626">Delete</text>
+    </g>
+    <line x1="368" y1="436" x2="960" y2="436" stroke="#eef2f7"/>
+    <g>
+      <circle cx="404" cy="461" r="13" fill="url(#av)"/><text x="404" y="465" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">S</text>
+      <text x="426" y="465">Sneha Iyer</text><text x="600" y="465" fill="#475569">41</text><text x="670" y="465" fill="#475569">Diabetes follow-up</text>
+      <rect x="888" y="449" width="52" height="24" rx="6" fill="#fff" stroke="#fca5a5"/><text x="914" y="465" text-anchor="middle" font-size="10.5" font-weight="600" fill="#dc2626">Delete</text>
+    </g>
+  </g>
+
+  <!-- toast -->
+  <rect x="760" y="116" width="210" height="44" rx="8" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="760" y="116" width="4" height="44" rx="2" fill="#16a34a"/>
+  <circle cx="784" cy="138" r="9" fill="#16a34a"/><text x="784" y="142" text-anchor="middle" font-size="10" fill="#fff">✓</text>
+  <text x="802" y="142" font-size="11.5" fill="#0f172a">Patient registered successfully.</text>
+</svg>

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · {{ PROJECT_NAME }}{% endblock %}
+
+{% block content %}
+<section class="container">
+  <header class="page-head">
+    <div>
+      <h1 class="page-head__title">Dashboard</h1>
+      <p class="page-head__subtitle">Welcome back, {{ session['user']['username'] }}. Here is today's overview.</p>
+    </div>
+  </header>
+
+  <div class="stat-grid" id="statGrid" data-stats-url="{{ url_for('api.stats') }}">
+    {% set cards = [
+      ('patients', 'Patients', counts.patients, 'patient'),
+      ('doctors', 'Doctors', counts.doctors, 'doctor'),
+      ('workers', 'Workers', counts.workers, 'worker')
+    ] %}
+    {% for key, label, value, icon in cards %}
+    <a href="{{ url_for('entities.list_records', kind=key) }}" class="stat-card stat-card--{{ key }} animate-rise" style="--i: {{ loop.index0 }}">
+      <span class="stat-card__icon" aria-hidden="true">{% include 'partials/icons/' + icon + '.svg' ignore missing %}</span>
+      <span class="stat-card__value" data-stat="{{ key }}">{{ value }}</span>
+      <span class="stat-card__label">{{ label }}</span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="quick-actions">
+    <h2 class="section-title">Quick actions</h2>
+    <div class="quick-actions__grid">
+      <a href="{{ url_for('entities.list_records', kind='patients') }}" class="action-tile">＋ Register a Patient</a>
+      <a href="{{ url_for('entities.list_records', kind='doctors') }}" class="action-tile">＋ Register a Doctor</a>
+      <a href="{{ url_for('entities.list_records', kind='workers') }}" class="action-tile">＋ Register a Worker</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

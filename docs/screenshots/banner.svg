@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#0c2236"/></linearGradient>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <radialGradient id="gl" cx="80%" cy="20%" r="60%"><stop offset="0" stop-color="#0ea5e9" stop-opacity="0.35"/><stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#gl)"/>
+  <rect x="80" y="104" width="92" height="92" rx="24" fill="url(#lg)"/>
+  <path d="M126 128v44M104 150h44" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <text x="200" y="150" font-size="52" font-weight="800" fill="#e8eefb">Hospital Management System</text>
+  <text x="202" y="194" font-size="22" fill="#aab8d4">Modern · Secure · Open-Source — Flask web dashboard + CLI</text>
+  <g font-size="14" font-weight="600">
+    <rect x="202" y="222" width="116" height="34" rx="17" fill="#131c31" stroke="#243049"/><text x="260" y="244" text-anchor="middle" fill="#38bdf8">Python · Flask</text>
+    <rect x="330" y="222" width="92" height="34" rx="17" fill="#131c31" stroke="#243049"/><text x="376" y="244" text-anchor="middle" fill="#a78bfa">Dark Mode</text>
+    <rect x="434" y="222" width="104" height="34" rx="17" fill="#131c31" stroke="#243049"/><text x="486" y="244" text-anchor="middle" fill="#fb923c">Responsive</text>
+    <rect x="550" y="222" width="120" height="34" rx="17" fill="#131c31" stroke="#243049"/><text x="610" y="244" text-anchor="middle" fill="#34d399">MIT Licensed</text>
+  </g>
+</svg>

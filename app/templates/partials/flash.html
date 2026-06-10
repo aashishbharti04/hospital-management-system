@@ -1,0 +1,15 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="toasts" role="status" aria-live="polite">
+      {% for category, message in messages %}
+        <div class="toast toast--{{ category }}" role="alert">
+          <span class="toast__icon" aria-hidden="true">
+            {% if category == 'success' %}✓{% else %}!{% endif %}
+          </span>
+          <span class="toast__msg">{{ message }}</span>
+          <button class="toast__close" type="button" aria-label="Dismiss">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}

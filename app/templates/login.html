@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Login · {{ PROJECT_NAME }}{% endblock %}
+
+{% block content %}
+<div class="auth">
+  <div class="auth__card animate-rise">
+    <div class="auth__brand">
+      <span class="auth__logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </span>
+      <h1 class="auth__title">{{ PROJECT_NAME }}</h1>
+      <p class="auth__subtitle">Sign in to access the dashboard</p>
+    </div>
+
+    <form method="post" action="{{ url_for('auth.login') }}" class="form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <div class="field">
+        <label for="username" class="field__label">Username</label>
+        <input id="username" name="username" type="text" class="field__input" autocomplete="username" required autofocus />
+      </div>
+
+      <div class="field">
+        <label for="password" class="field__label">Password</label>
+        <div class="field__password">
+          <input id="password" name="password" type="password" class="field__input" autocomplete="current-password" required />
+          <button type="button" class="field__reveal" data-toggle-password="password" aria-label="Show password">👁</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block" data-loading>
+        <span class="btn__label">Sign In</span>
+        <span class="btn__spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <p class="auth__hint">Default demo credentials: <code>admin</code> / <code>admin123</code></p>
+  </div>
+</div>
+{% endblock %}
